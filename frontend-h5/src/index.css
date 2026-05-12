@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #fef9f0;
+  color: #4a3d3a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-heal {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 5%, rgba(240,168,184,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 85% 80%, rgba(168,208,232,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 60% 50%, rgba(192,168,216,0.06) 0%, transparent 50%),
+    linear-gradient(175deg, #fef9f0 0%, #fef5ec 20%, #fdf0f5 50%, #f5f0fa 75%, #f0f5fa 100%);
+}
+
+.glass {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(240,168,184,0.15);
+  box-shadow: 0 8px 40px rgba(200,150,160,0.10), 0 2px 8px rgba(200,150,160,0.04);
+}
+
+.grain { position: relative; }
+.grain::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 150px 150px;
+}
+
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+@keyframes bloom { 0%{opacity:0;transform:scale(0.9) rotate(-3deg)} 100%{opacity:1;transform:scale(1) rotate(0deg)} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+.anim-fade-in  { animation: fadeIn 0.5s ease-out both; }
+.anim-slide-up { animation: slideUp 0.45s cubic-bezier(.22,1,.36,1) both; }
+.anim-breathe  { animation: breathe 4s ease-in-out infinite; }
+.anim-bloom    { animation: bloom 0.7s cubic-bezier(.22,1,.36,1) both; }
+.anim-float    { animation: float 3s ease-in-out infinite; }
